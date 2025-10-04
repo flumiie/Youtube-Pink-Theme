@@ -4,7 +4,7 @@
 @author         flumi
 @namespace      https://github.com/flumiie/YouTube-Pink-Theme
 @description    `It's the long cat but it's in your YouTube walls now`
-@version        2.0.4
+@version        2.0.6
 @license        CC-BY-NC-4.0
 @preprocessor   uso
 @license       CC0 - Public Domain
@@ -86,7 +86,8 @@
 	a.yt-simple-endpoint.yt-formatted-string:visited {
 		color: var(--red);
 	}
-	a:hover {
+	a:hover,
+	a span[role="text"]:hover {
 		color: var(--primary-light) !important;
 	}
 	yt-icon {
@@ -511,12 +512,12 @@
 	[data-theme="dark"] #masthead,
 	[data-theme="dark"] ytd-app ytd-guide-renderer.ytd-app,
 	[data-theme="dark"] ytd-app #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
-	[data-theme="dark"] ytd-app #chips-wrapper.ytd-feed-filter-chip-bar-renderer div,
 	[data-theme="dark"] ytd-mini-guide-renderer.ytd-app,
 	[data-theme="dark"] ytd-mini-guide-entry-renderer,
 	#guide-content.ytd-app {
-		background: rgba(60, 7, 44, .95);
-		color: white
+		background: rgba(60, 7, 44, .75);
+		backdrop-filter: blur(5px);
+		color: white;
 	}
 	ytd-app #left-arrow.ytd-feed-filter-chip-bar-renderer div,
 	ytd-app #right-arrow.ytd-feed-filter-chip-bar-renderer div {
@@ -655,9 +656,9 @@
 	ytd-app[guide-refresh] {
 		overflow-x: hidden;
 	}
-	ytd-two-column-browse-results-renderer {
+/* 	ytd-two-column-browse-results-renderer {
 		z-index: 1;
-	}
+	} */
 	ytd-watch-flexy[flexy][js-panel-height_] #chat.ytd-watch-flexy:not([collapsed]).ytd-watch-flexy,
 	ytd-watch-flexy[flexy][js-panel-height_] #chat-container.ytd-watch-flexy:not([chat-collapsed]).ytd-watch-flexy {
 		margin-top: 0.5em;
