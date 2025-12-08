@@ -4,7 +4,7 @@
 @author         flumi
 @namespace      https://github.com/flumiie/YouTube-Pink-Theme
 @description    `It's the long cat but it's in your YouTube walls now`
-@version        2.0.6
+@version        2.0.7
 @license        CC-BY-NC-4.0
 @preprocessor   uso
 @license       CC0 - Public Domain
@@ -131,16 +131,23 @@
 		width: 20em !important;
 		height: 15em !important;
 	} */
+	ytd-rich-item-renderer[rich-grid-hover-highlight] {
+		display: none !important;
+	}
+	ytd-rich-item-renderer[is-in-first-column] {
+		margin-left: 1em !important;
+	}
 	#masthead-ad,
 	[target-id="engagement-panel-ads"],
 	ytd-rich-item-renderer:has(.ytd-ad-slot-renderer),
 	ytd-player-legacy-desktop-watch-ads-renderer,
 	ytd-ad-slot-renderer {
+		display: flex;
 		opacity: 0;
-		height: 0px !important;
 		width: 0px !important;
+		height: 0px !important;
 	}
-	/* Hide Shorts and Featured Videos */
+	/* Hide YouTube Shorts and Featured Videos */
 	ytd-rich-section-renderer,
 	ytd-reel-shelf-renderer {
   	opacity: /*[[toggle-rich-sections]]*/ !important;
