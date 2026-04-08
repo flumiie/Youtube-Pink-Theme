@@ -4,7 +4,7 @@
 @author         flumi
 @namespace      https://github.com/flumiie/YouTube-Pink-Theme
 @description    `It's the long cat but it's in your YouTube walls now`
-@version        2.1
+@version        2.1.1
 @license        CC-BY-NC-4.0
 @preprocessor   uso
 @license       CC0 - Public Domain
@@ -607,7 +607,7 @@
 		background: rgba(92, 0, 44, .5);
 		border-radius: 12px;
 	} */
-	div#contents {
+	div#contents:has(ytd-rich-item-renderer) {
 		display: flex
 	}
 	div#contents > ytd-rich-item-renderer {
