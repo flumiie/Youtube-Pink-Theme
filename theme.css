@@ -4,7 +4,7 @@
 @author         flumi
 @namespace      https://github.com/flumiie/YouTube-Pink-Theme
 @description    `It's the long cat but it's in your YouTube walls now`
-@version        2.0.7
+@version        2.1
 @license        CC-BY-NC-4.0
 @preprocessor   uso
 @license       CC0 - Public Domain
@@ -131,11 +131,8 @@
 		width: 20em !important;
 		height: 15em !important;
 	} */
-	ytd-rich-item-renderer[rich-grid-hover-highlight] {
-		display: none !important;
-	}
 	ytd-rich-item-renderer[is-in-first-column] {
-		margin-left: 1em !important;
+		margin-left: 0.15em !important;
 	}
 	#masthead-ad,
 	[target-id="engagement-panel-ads"],
@@ -148,6 +145,7 @@
 		height: 0px !important;
 	}
 	/* Hide YouTube Shorts and Featured Videos */
+	ytd-rich-item-renderer[rich-grid-hover-highlight],
 	ytd-rich-section-renderer,
 	ytd-reel-shelf-renderer {
   	opacity: /*[[toggle-rich-sections]]*/ !important;
@@ -609,6 +607,15 @@
 		background: rgba(92, 0, 44, .5);
 		border-radius: 12px;
 	} */
+	div#contents {
+		display: flex
+	}
+	div#contents > ytd-rich-item-renderer {
+		flex-grow: 1
+	}
+	ytd-rich-item-renderer:has(.ytd-ad-slot-renderer) {
+		display: none
+	}
 	ytd-rich-item-renderer:hover #video-title {
 		font-size: 16.25px;
 		color: var(--primary);
@@ -695,7 +702,7 @@
 	.ytp-cairo-refresh .ytp-chrome-controls .ytp-button[aria-pressed]::after {
 		background: #fc00ff !important
 	}
-	
+
 	/* Seek Bar */
 	ytd-thumbnail-overlay-resume-playback-renderer[enable-refresh-signature-moments-web] #progress.ytd-thumbnail-overlay-resume-playback-renderer {
 		background: linear-gradient(to right, #fc00ff 80%, #f583ff 100%)
