@@ -4,7 +4,7 @@
 @author         flumi
 @namespace      https://github.com/flumiie/YouTube-Pink-Theme
 @description    `It's the long cat but it's in your YouTube walls now`
-@version        2.1.1
+@version        2.1.2
 @license        CC-BY-NC-4.0
 @preprocessor   uso
 @license       CC0 - Public Domain
@@ -103,7 +103,9 @@
 		text-shadow: 0 0 40px #fff, 0 0 20px #E592BB, 0 0 20px #FF9ACA;
 	}
 	#player-theater-container,
-	.video-stream.html5-main-video {
+	.video-stream.html5-main-video,
+	.html5-video-player .video-click-tracking,
+	.html5-video-player .video-stream {
 		opacity: /*[[video-player-opacity]]*/
 		!important
 	}
@@ -116,6 +118,11 @@
 	}
 	#meta.ytd-rich-grid-media ytd-video-meta-block {
 		padding-bottom: 12px;
+	}
+	/* Video settings menu */
+	.ytp-popup.ytp-settings-menu,
+	.ytp-popup.ytp-settings-menu .ytp-panel {
+		height: 448px !important;
 	}
 	/* SponsorBlock Popup */
 	.sponsorSkipNoticeContainer > div {
@@ -281,6 +288,14 @@
 		background: #ffc0cb3b !important;
 		border: 3px solid var(--primary);
 	}
+	ytd-masthead[frosted-glass-mode="loading-with-chipbar"]
+		#background.ytd-masthead,
+	ytd-masthead[frosted-glass-mode="with-chipbar"] #background.ytd-masthead,
+	#chips-content {
+		display: flex;
+		background-color: #61404cdd !important;
+	}
+
 	/* Search box suggestions */
 	.sbpqs_a {
 		color: white;
@@ -349,6 +364,9 @@
 
 	.vc-section.vc-section-video-optimization,
 	/* VidIQ - Video Companion Root */
+	#long-scorecard-overlay > div:nth-child(1) {
+		background: rgba(0, 0, 0, 0.3);
+	}
 	.css-gl84p9 {
 		background: rgba(170, 51, 106, 0.15)
 	}
