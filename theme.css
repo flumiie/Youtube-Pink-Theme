@@ -4,7 +4,7 @@
 @author         flumi
 @namespace      https://github.com/flumiie/YouTube-Pink-Theme
 @description    `It's the long cat but it's in your YouTube walls now`
-@version        2.1.2
+@version        2.2
 @license        CC-BY-NC-4.0
 @preprocessor   uso
 @license       CC0 - Public Domain
@@ -109,9 +109,71 @@
 		opacity: /*[[video-player-opacity]]*/
 		!important
 	}
-/* 	#media-container-link .video-stream.html5-main-video {
-		
-	} */
+
+	
+	/* All shorts on top and videos below shorts */
+	[page-subtype='home'] {
+		ytd-rich-grid-renderer {
+			--ytd-rich-grid-items-per-row: var(6, 1, 15, 1) !important;
+		}
+
+		ytd-rich-item-renderer[hidden]:not(
+				[is-post],
+				[is-reel-item-style-avatar-circle]
+			) {
+			display: block i;
+		}
+
+		ytd-rich-shelf-renderer {
+			border-top: none;
+		}
+
+		#rich-shelf-header.ytd-rich-shelf-renderer {
+			margin-top: 0;
+		}
+
+		#contents.ytd-rich-grid-renderer > ytd-rich-section-renderer {
+			/* Remove game card shelf #118 */
+			&:has(ytd-rich-item-renderer[is-game-card-shelf]) {
+				display: none i;
+			}
+			// hide show more btn
+						ytd-rich-shelf-renderer:not([is-shorts], [is-post]) .button-container.ytd-rich-shelf-renderer {
+				display: none;
+			}
+
+			&:has(ytd-inline-survey-renderer.ytd-rich-section-renderer),
+			&:has(ytd-brand-video-singleton-renderer),
+			&:has(ytd-statement-banner-renderer) {
+				display: none;
+			}
+
+			&:has(ytd-rich-item-renderer[is-post]),
+			&:has(ytd-rich-shelf-renderer[is-shorts]) {
+				order: -1;
+			}
+
+			&:has(ytd-rich-shelf-renderer:not([is-shorts])):has(
+					ytd-rich-item-renderer:not([is-post])
+				) {
+				display: contents;
+
+				#content.ytd-rich-section-renderer,
+				ytd-rich-shelf-renderer,
+				#contents.ytd-rich-shelf-renderer,
+				#dismissible.ytd-rich-shelf-renderer {
+					display: contents;
+				}
+
+				#button-container.ytd-rich-shelf-renderer,
+				#rich-shelf-header.ytd-rich-shelf-renderer {
+					display: none;
+				}
+			}
+		}
+	}
+	/* End of - All shorts on top and videos below shorts */
+
 	/* YouTube Grid */
 	ytd-rich-item-renderer {
 		margin-bottom: 12px;
